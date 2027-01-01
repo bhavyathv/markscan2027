@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-maroon: #7B1E3A;
+  --color-maroon-light: #9A2B4C;
+  --color-burgundy: #4A0E20;
+  --color-burgundy-dark: #320814;
+  --color-gold: #D4A24C;
+  --color-gold-light: #E7C47E;
+  --color-gold-soft: #F7ECD5;
+  --color-cream: #FFF8F0;
+  --color-cream-dark: #F5EAE0;
+  --color-ink: #24161B;
+  --color-muted: #6B575E;
+  --color-fail-row: #FDE8E8;
+  --color-pass-edge-row: #FEF3C7;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+html,
+body {
+  background-color: #FFF8F0;
+  color: #24161B;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth subtle animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+/* Elegant scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5EAE0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4A2AD;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7B1E3A;
+}
+
+/* Reusable button & card utilities */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #7B1E3A;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  box-shadow: 0 2px 8px rgba(74, 14, 32, 0.18);
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #4A0E20;
+  box-shadow: 0 4px 14px rgba(74, 14, 32, 0.25);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #D4A24C;
+  color: #320814;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 2px 8px rgba(212, 162, 76, 0.3);
+  cursor: pointer;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background-color: #C4913A;
+}
+
+.btn-gold:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  color: #4A0E20;
+  font-weight: 600;
+  border: 1px solid #DECED4;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1.15rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #FBF3F5;
+  border-color: #7B1E3A;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #EADFE2;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(74, 14, 32, 0.06);
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid #D9C6CC;
+  border-radius: 0.75rem;
+  background-color: #FFFFFF;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  color: #24161B;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-field:focus {
+  border-color: #7B1E3A;
+  box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.12);
+}
+
+.input-field::placeholder {
+  color: #9A868D;
+}
